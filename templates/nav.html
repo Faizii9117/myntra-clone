@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+        nav{
+            height:11vh;
+            width: 100%;
+            padding:0 2vh;
+            position: fixed;
+            top: 0;
+            background-color: #fff;
+            box-shadow: 5px 5px 10px rgba(33, 33, 33, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000; /* ensure nav stays above overlays */
+        }
+        nav img{
+            height:8vh;
+            width:15vh;
+            /* border:1px solid gray; */
+        }
+        #nav-1{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        #nav-1 h2{
+            font-size: 14px;
+            font-weight: 650;
+            text-align: center;
+        }
+        #nav-1 h2>sup{
+            font-size: 10px;
+            color:rgb(241, 106, 128);
+        }
+        #nav-1 .men:hover #men-section{
+            display: flex;
+        }
+        #nav-1 .women:hover #women-section{
+            display: flex;
+        }
+        #nav-1 .kids:hover #kids-section{
+            display: flex;
+        }
+        #nav-1 .home:hover #home-section{
+            display: flex;
+        }
+        #nav-1 .beauty:hover #beauty-section{
+            display: flex;
+        }
+        #nav-1 .genz:hover #genz-section{
+            display: flex;
+        }
+        #nav-1 .studio:hover #studio-section{
+            display: flex;
+        }
+        #nav-1 span{
+            height: 11vh;
+            width: 12vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all .2s ease-in-out;
+        }
+        #nav-1 span:hover{
+            border-bottom: 4px solid var(--clr);
+        }
+        #input{
+            position: relative;
+            height:6vh;
+            width:30%;
+        }
+        #input input{
+            height: 100%;
+            width: 100%;
+            padding-left: 7vh;
+            background:rgb(232, 232, 232);
+            color:gray;  
+            border:none; 
+            border-radius:5px;
+        }
+        #input input:focus{
+            background-color: #fff;
+            color: black;
+        }
+        #input span{
+            height: 6vh;
+            width: 6vh;
+            background:rgb(242, 242, 242);
+            position: absolute;
+            left:0;
+            border-radius: 5px;
+        }
+        #acc{
+            width: 12%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2vh;
+        }
+         #acc .profile:hover #profile-section{
+            display: flex;
+        }
+        #acc div{
+            height: 6vh;
+            width: 6vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all .2s ease-in-out;
+        }
+        #acc div>span{
+            height: 5vh;
+            width: 5vh;
+            /* background-color: yellowgreen; */
+            border-radius: 50%;
+        }
+        #acc div>h3{
+            font-size:12px ;
+            font-weight: 500;
+        }
+        #acc div:first-child:hover{
+            border-bottom: 4px solid #F16565;
+        }
+        #men-section{
+            height: 59vh;
+            width: 153.5vh;
+            background-color: #FEFEFE;
+            position:absolute;
+            top: 11vh;
+            left: -5vh;
+            border: 1px solid black;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            transition: all .2s ease;
+            z-index: 10;
+        }
+        #men-section div{
+            height: 100%;
+            width: 20%;
+            display: flex;
+            flex-direction: column;
+        }
+        #men-section div>ul li{
+            list-style: none;
+            font-size: 14px;
+            font-weight: normal;
+            line-height: 23px;
+        }
+        #men-section div>ul li:hover{
+            font-weight: 700;
+        }
+        #men-section a{
+            color: #EE5F73;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        #women-section{
+            height: 59vh;
+            width: 153.5vh;
+            background-color: #FEFEFE;
+            position:absolute;
+            top: 11vh;
+            left: -17vh;
+            border: 1px solid black;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            transition: all .2s ease;
+            z-index: 10;
+        }
+        #women-section div{
+            height: 100%;
+            width: 20%;
+            display: flex;
+            flex-direction: column;
+        }
+        #women-section div>ul li{
+            list-style: none;
+            font-size: 14px;
+            font-weight: normal;
+            line-height: 23px;
+        }
+        #women-section div>ul li:hover{
+            font-weight: 700;
+        }
+        #women-section a{
+            color: #FB56C1;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+        }
+        #kids-section{
+            height: 59vh;
+            width: 153.5vh;
+            background-color: #FEFEFE;
+            position:absolute;
+            top: 11vh;
+            left: -29vh;
+            border: 1px solid black;
+            display:none;
+            justify-content: center;
+            align-items: center;
+            transition: all .2s ease;
+            z-index: 10;
+        }
+        #kids-section div{
+            height: 100%;
+            width: 20%;
+            display: flex;
+            flex-direction: column;
+        }
+        #kids-section div>ul li{
+            list-style: none;
+            font-size: 14px;
+            font-weight: normal;
+            line-height: 23px;
+        }
+        #kids-section div>ul li:hover{
+            font-weight: 700;
+        }
+        #kids-section a{
+            color: #F26A10;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        #home-section{
+            height: 59vh;
+            width: 153.5vh;
+            background-color: #FEFEFE;
+            position:absolute;
+            top: 11vh;
+            left: -41vh;
+            border: 1px solid black;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            transition: all .2s ease;
+            z-index: 10;
+        }
+        #home-section div{
+            height: 100%;
+            width: 20%;
+            display: flex;
+            flex-direction: column;
+        }
+        #home-section div>ul li{
+            list-style: none;
+            font-size: 14px;
+            font-weight: normal;
+            line-height: 23px;
+        }
+        #home-section div>ul li:hover{
+            font-weight: 700;
+        }
+        #home-section a{
+            color: #F2C210;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+        }
+        #beauty-section{
+            height: 59vh;
+            width: 153.5vh;
+            background-color: #FEFEFE;
+            position:absolute;
+            top: 11vh;
+            left: -53vh;
+            border: 1px solid black;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            transition: all .2s ease;
+            z-index: 10;
+        }
+        #beauty-section div{
+            height: 100%;
+            width: 20%;
+            display: flex;
+            flex-direction: column;
+        }
+        #beauty-section div>ul li{
+            list-style: none;
+            font-size: 14px;
+            font-weight: normal;
+            line-height: 23px;
+        }
+        #beauty-section div>ul li:hover{
+            font-weight: 700;
+        }
+        #beauty-section a{
+            color:  #0DB7AF;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+        }
+        
+        #genz-section{
+            height: 59vh;
+            width: 153.5vh;
+            background-color: #FEFEFE;
+            position:absolute;
+            top: 11vh;
+            left: -65vh;
+            border: 1px solid black;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            transition: all .2s ease;
+            z-index: 10;
+        }
+        #genz-section div{
+            height: 100%;
+            width: 20%;
+            display: flex;
+            flex-direction: column;
+        }
+        #genz-section div>ul li{
+            list-style: none;
+            font-size: 14px;
+            font-weight: normal;
+            line-height: 23px;
+        }
+        #genz-section div>ul li:hover{
+            font-weight: 700;
+        }
+        #genz-section a{
+            color:  #0DB7AF;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+        }
+        #studio-section{
+            height: 61vh;
+            width: 74vh;
+            padding: 0 3vh;
+            position:absolute;
+            background-color: #fff;
+            top: 11vh;
+            left:-47.5vh;
+            z-index: 10;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 1vh;
+            border: 1px solid black;
+        }
+        #studio-section div{
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        #studio-section div>span{
+            height:4vh;
+            width: 7vh;
+            background-color: purple;
+        }
+        #studio-section #img{
+            height: 40vh;
+            width: 100%;
+            background-color: #d7d7d7;
+        }
+        #studio-section button{
+            padding: 1vh 2vh;
+            background-color: #fff;
+            border:2px solid black;
+            font-size: 16px;
+        }
+        #acc .profile #profile-section{
+            position: absolute;
+            top: 11vh;
+            height: 58vh;
+            width: 36vh;
+            padding: 1vh 3vh;
+            background-color: rgb(255, 255, 255);
+            border: 1px solid black;
+            z-index: 10;
+            display: none;
+            align-items: start;
+        }
+        #profile-section h1{
+            font-size: 14px;
+            line-height: 23px;
+        }
+        #profile-section h2{
+            font-size: 12px;
+            font-weight: normal;
+            line-height: 23px;
+        }
+        #profile-section ul{
+            width: 100%;
+        }
+        #profile-section ul li{
+            width: 100%;
+            list-style: none;
+            font-size: 14px;
+            line-height: 23px;
+        }
+        #profile-section ul li:hover{
+            font-weight: 600;
+        }
+        #profile-section button{
+            padding: 1vh 2vh;
+            font-weight: 500;
+            color: #FF3F6C;
+            background-color: #fff;
+            font-size: 16px;
+            border: 2px solid black;
+            transition: all 0.3s ease-in-out;
+        }
+        #profile-section button:hover{
+            border: 2px solid #FF3F6C;
+        }
+        main{
+            min-height: 100vh;
+            width: 100%;
+            padding-top: 11vh;
+            background-color: white;
+            display: flex;
+        }
+        main #filter{
+            height: 176vh;
+            width: 34.5vh;
+            background-color: #fff;
+        }
+
+        #filter #filter-dets{
+            height: 19vh;
+            width: 34.5vh;
+            padding: 2vh 3vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-bottom: 1px solid rgb(230, 230, 230);
+        }
+        #filter-dets h2{
+            font-size: 14px;
+            font-weight: normal;
+        }
+        #filter-dets h2>span{
+            font-weight: 700;
+        }
+        #filter-dets h1{
+            font-size: 16px;
+        }
+        #filter-dets h1>span{
+            font-size: 14px;
+            color: gray;
+            font-weight: normal;
+        }
+        #filter-dets #heading{
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        #filter #filter-1{
+            padding: 1.5vh 4vh;
+            border-bottom: 1px solid rgb(230, 230, 230);
+            border-right: 1px solid rgb(230, 230, 230);
+        }
+        #filter-1 h3{
+            font-size: 16px;
+            margin-bottom: 1.5vh;
+        }
+        #filter-1 h2{
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 23px;
+            padding: 2vh;
+        }
+        #filter-1 h2>span{
+            font-size: 11px;
+            color: gray;
+            padding: 0 1vh;
+        }
+
+        #filter #filter-2{
+            padding: 1.5vh 4vh;
+            border-bottom: 1px solid rgb(230, 230, 230);
+            border-right: 1px solid rgb(230, 230, 230);
+        }
+        #filter-2 h3{
+            font-size: 16px;
+            margin-bottom: 1.5vh;
+        }
+        #filter-2 h2{
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 23px;
+            padding: 2vh;
+        }
+        #filter-2 h2>span{
+            font-size: 11px;
+            color: gray;
+            padding: 0 1vh;
+        }
+        #filter-2 h4{
+            padding: 1vh 2vh;
+            font-size: 14px;
+            color: #FF3F6C;
+            font-weight: 400;
+        }
+
+        #filter #filter-3{
+            padding: 1.5vh 4vh;
+            border-bottom: 1px solid rgb(230, 230, 230);
+            border-right: 1px solid rgb(230, 230, 230);
+        }
+        #filter-3 h3{
+            font-size: 16px;
+            margin-bottom: 1.5vh;
+        }
+        #filter-3 #range{
+            background-color: green;;
+        }
+        #filter-3 h4{
+            padding: .5vh 0;
+            font-size: 12px;
+            color: black;
+            font-weight: 700;
+        }
+
+        #filter #filter-4{
+            padding: 1.5vh 4vh;
+            border-bottom: 1px solid rgb(230, 230, 230);
+            border-right: 1px solid rgb(230, 230, 230);
+        }
+        #filter-4 h3{
+            font-size: 16px;
+            margin-bottom: 1.5vh;
+        }
+        #filter-4 h2{
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 23px;
+            padding: 2vh;
+            display: flex;
+        }
+        #filter-4 h2>span{
+            font-size: 11px;
+            color: gray;
+            padding: 0 1vh;
+        }
+        #filter-4 h4{
+            padding: 1vh 2vh;
+            font-size: 14px;
+            color: #FF3F6C;
+            font-weight: 400;
+        }
+        #filter-4 h2>.color{
+            height: 10px;
+            width: 10px;
+            background-color: var(--clr);
+            border-radius: 50%;
+            border:1px solid rgb(206, 206, 206);
+        }
+
+        #filter #filter-5{
+            padding: 1.5vh 4vh;
+            border-bottom: 1px solid rgb(230, 230, 230);
+            border-right: 1px solid rgb(230, 230, 230);
+        }
+        #filter-5 h3{
+            font-size: 16px;
+            margin-bottom: 1.5vh;
+        }
+        #filter-5 h2{
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 23px;
+            padding: 2vh;
+        }
+        #main-cont{
+            height: 176vh;
+            width: 170.2vh;
+        }
+        #main-cont #filter-dets2{
+            height: 19vh;
+            width: 100%;
+            padding: 2vh 3vh;
+            background-color: white;
+            display: flex;
+            align-items: end;
+            border-bottom: 1px solid rgb(230, 230, 230);
+        }
+        #sort{
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+        }
+        #sort #drop{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 3vh;
+        }
+        #drop h3{
+            font-size: 14px;
+            font-weight: 400;
+            transition: all 0.5s ease;
+        }
+        #drop h3:hover{
+            padding: .5vh 1vh;
+            border-radius: 20px;
+            background-color: #e9e9e9;
+        }
+        #drop-1 h3{
+            border: 1px solid black;
+            padding: 1vh 8vh 1vh 2vh;
+            margin-right: 5vh;
+            font-size: 15px;
+            font-weight: normal;
+        }
+        #drop-1 h3>span{
+            font-weight: 700;
+        }
+        #drop-1 #sort-section{
+            height: 31.6vh;
+            width: 31.2vh;
+            background-color:white;
+            border-left: 1px solid black;
+            border-right: 1px solid black;
+            border-bottom: 1px solid black;
+            position: absolute;
+            top: 4.8vh;
+            display: none;
+        }
+        #drop-1:hover #sort-section{
+            display: block;
+        }
+        #sort-section ul li{
+            list-style: none;
+            font-size: 16px;
+            color: rgb(149, 149, 149);
+            padding: .7vh 0 .7vh 3vh;
+        }
+        #sort-section ul li:hover{
+            background-color: rgb(243, 243, 243);
+        }
+        #container{
+            height: 89.6%;
+            width: 100%;
+            padding: 2.7vh 4vh;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            overflow-y: scroll;
+        }
+        #container::-webkit-scrollbar{
+            width: 0;
+        }
+        #container .card{
+            height: 49vh;
+            width: 28.5vh;
+            margin-bottom: 5vh;
+            background-color: wihte;
+            transition: all 0.5s ease;
+        }
+        .card:hover{
+            box-shadow: 8px 8px 10px rgba(107, 107, 107,0.5);
+        }
+        .card #img{
+            height: 75%;
+            width: 100%;
+            background-color: gray;
+        }
+        .card #dets{
+            padding: .5vh 2vh;
+        }
+        .card #dets h1{
+            font-size: 16px;
+            line-height: 23px;
+        }
+        #dets h2{
+            font-size: 13px;
+            line-height: 23px;
+            font-weight: normal;
+        }
+        #dets h3{
+            font-size: 14px;
+        }
+        #dets h3 del{
+            padding-left: .5vh;
+            font-weight: normal;
+            font-size: 12px;
+        }
+        #dets h3 span{
+            padding-left: .5vh;
+            font-size: 13px;
+            color: #FF996A;
+        }
+        .card #spl-hover{
+            position: absolute;
+            bottom: 0;
+            height: 28%;
+            width: 28.5vh;
+            padding: 2vh 2vh;
+            background-color: rgb(255, 255, 255);
+            display: none;
+            transition: all 0.5s ease-in-out;
+        }
+        #spl-hover button{
+            height: 60%;
+            width: 100%;
+            border: 2px solid rgb(166, 165, 165);
+            background-color: #fff;
+            transition: all 0.5s ease-in-out;
+        }
+        #spl-hover button:hover{
+            border: 2px solid black;
+        }
+        #spl-hover h2{
+            margin-top: 1.2vh;
+            font-size: 17px;
+            font-weight: normal;
+        }
+        .card:hover #spl-hover{
+            bottom: 11%;
+            display: block;
+        }
+        /* .footer-sprite { */
+                /* display: inline-block;
+    vertical-align: middle;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    width: 53px;
+    height: 36px; */
+
+  /* background: url(https://constant.myntassets.com/web/assets/img/MyntraWebSprite_27_01_2021.png); */
+    /* background-size: 1404px 105px; */
+  /* margin-left: 20px; move right */
+/* } */
+
+    </style> 
+<body>
+      <nav>
+        <img class="footer-sprite" src="https://logosandtypes.com/wp-content/uploads/2021/01/myntra.svg" alt="">
+        <div id="nav-1">
+            <span style="--clr: #EE5F73; position:relative" class="men" >
+                <h2>MEN</h2>
+                <div id="men-section">
+                    <div style="padding: 2vh 3vh 2vh 6vh;">
+                        <a href="">Topwear</a>
+                        <ul>
+                            <li style="margin-top: 1vh;">T-Shirts</li>
+                            <li>Casual Shirts</li>
+                            <li>Formal Shirts</li>
+                            <li>Sweatshirts</li>    
+                            <li>Sweaters</li>
+                            <li>Jackets</li>
+                            <li>Blazers & Coats</li>
+                            <li>Suits</li>
+                            <li>Rain Jackets</li>
+                        </ul>
+                        <a href="" style=" height:35px; margin-top:2.5vh; display:flex; align-items: end;  border-top: 1px solid rgb(207, 207, 207);">Indian & Festive Wear</a>
+                        <ul>
+                            <li style="margin-top: 1vh;">Kurtas & Kurta Sets</li>
+                            <li>Sherwanis</li>
+                            <li>Nehru Jackets</li>
+                            <li>Dhotis</li>
+                        </ul>
+                    </div>
+                    <div style="background-color: #FBFBFB; padding: 2vh 3vh 2vh 3vh;">
+                        <a href="">Bottomwear</a>
+                        <ul>
+                            <li style="margin-top: 1vh;">Jeans</li>
+                            <li>Casual Trousers</li>
+                            <li>Formal Trousers</li>
+                            <li>Shorts</li>
+                            <li>Track Pants & Joggers</li>
+                        </ul>
+                        <a href="" style=" height:35px; margin-top:2.5vh; display:flex; align-items: end;  border-top: 1px solid rgb(207,207,207);">Innerwear & Sleepwear</a>
+                        <ul>
+                            <li style="margin-top: 1vh;">Briefs & Trunks</li>
+                            <li>Boxers</li>
+                            <li>Vests</li>
+                            <li>Sleepwear & Loungewear</li>
+                            <li>Thermals</li>
+                        </ul>
+                        <a href="" style=" height:35px; margin-top:2.5vh; display:flex; align-items: end;  border-top: 1px solid rgb(207,207,207);">Plus Size</a>
+                    </div>
+                    <div style="padding: 2vh 3vh 2vh 3vh;">
+                        <a href="">Footwear</a>
+                        <ul>
+                            <li style="margin-top: 1vh;">Casual Shoes</li>
+                            <li>Sports Shoes</li>
+                            <li>Formal Shoes</li>
+                            <li>Sneakers</li>
+                            <li>Sandals & Floaters</li>
+                            <li>Flip Flops</li>
+                            <li>Socks</li>
+                        </ul>
+                        <a href="" style=" height:35px; margin-top:2.5vh; display:flex; align-items: end;  border-top: 1px solid rgb(207,207,207);">PersonalCare&Grooming</a>
+                        <a href="" style=" height:25px; margin-top:1.5vh; display:flex; align-items: end;">Sunglasses & Frames</a>
+                        <a href="" style=" height:25px; margin-top:1.5vh; display:flex; align-items: end;">Watches</a>
+                    </div>
+                    <div style="background-color: #FBFBFB; padding: 2vh 3vh 2vh 3vh;">
+                        <a href="">Sports & Active Wear</a>
+                        <ul>
+                            <li style="margin-top: 1vh;">Sports Shoes</li>
+                            <li>Sports Sandals</li>
+                            <li>Active T-Shirts</li>
+                            <li>Track Pants & Shorts</li>
+                            <li>Tracksuits</li>
+                            <li>Jackets & Sweatshirts</li>
+                            <li>Sports Accessories</li>
+                            <li>Swimwear</li>
+                        </ul>
+                        <a href="" style=" height:35px; margin-top:2.5vh; display:flex; align-items: end;  border-top: 1px solid rgb(207,207,207);">Gadgets</a>
+                        <ul>
+                            <li style="margin-top: 1vh;">Smart Wearables</li>
+                            <li>Fitness Gadgets</li>
+                            <li>Headphones</li>
+                            <li>Speakers</li>
+                        </ul>
+                    </div>
+                    <div style="padding: 2vh 3vh 2vh 3vh;">
+                        <a href="">Fashion Accessories</a>
+                        <ul>
+                            <li style="margin-top: 1vh;">Wallets</li>
+                            <li>Belts</li>
+                            <li>Perfumes & Body Mists</li>
+                            <li>Trimmers</li>
+                            <li>Deodorants</li>
+                            <li>Ties, Cufflinks & Pocket Squares</li>
+                            <li>Accessory Gift Sets</li>
+                            <li>Caps & Hats</li>
+                            <li>Mufflers, Scarves & Gloves</li>
+                            <li>Phone Cases</li>
+                            <li>Rings & Wristwear</li>
+                            <li>Helmets</li>
+                        </ul>
+                        <a href="" style=" height:35px; margin-top:2.5vh; display:flex; align-items: end;  border-top: 1px solid rgb(207,207,207);">Bags & Backpacks</a>
+                        <a href="" style=" height:25px; margin-top:1.5vh; display:flex; align-items: end;">Luggages & Trolleys</a>
+
+                    </div>
+
+                </div>
+            </span>
+            <span style="--clr: #FB56C1; position: relative;" class="women">
+                <h2>WOMEN</h2>
+                <div id="women-section">
+    <div style="padding: 2vh 3vh 2vh 6vh;">
+        <a href="">Indian & Fusion Wear</a>
+        <ul>
+            <li style="margin-top: 1vh;"><a href="">Kurtis</a></li>
+            <li><a href="">Kurtis, Tunics & Tops</a></li>
+            <li><a href="">Sarees</a></li>
+            <li><a href="">Ethnic Wear</a></li>
+            <li><a href="">Leggings, Salwars & Churidars</a></li>
+            <li><a href="">Skirts & Palazzos</a></li>
+            <li><a href="">Dress Materials</a></li>
+            <li><a href="">Lehenga Cholis</a></li>
+            <li><a href="">Dupattas & Shawls</a></li>
+            <li><a href=""></a></li>
+        </ul>
+        <a href="" style="height:35px; margin-top:2.5vh; display:flex; align-items:end; border-top:1px solid rgb(207,207,207);">Belts, Scarves & More</a>
+        <a href="" style="height:25px; margin-top:1.5vh; display:flex; align-items:end;">Watches & Wearables</a>
+    </div>
+
+    <div style="background-color:#FBFBFB; padding:2vh 3vh 2vh 3vh;">
+        <a href="">Western Wear</a>
+        <ul>
+            <li style="margin-top:1vh;"><a href="">Dresses</a></li>
+            <li><a href="">Tops</a></li>
+            <li><a href="">Tshirts</a></li>
+            <li><a href="">Jeans</a></li>
+            <li><a href="">Trousers & Capris</a></li>
+            <li><a href="">Shorts & Skirts</a></li>
+            <li><a href="">Co-ords</a></li>
+            <li><a href="">Playsuits</a></li>
+            <li><a href="">Jumpsuits</a></li>
+            <li><a href="">Shrugs</a></li>
+            <li><a href="">Sweaters & Sweatshirts</a></li>
+            <li><a href="">Jackets & Coats</a></li>
+            <li><a href="">Blazers & Waistcoats</a></li>
+        </ul>
+        <a href=""style="height:35px; margin-top:2.5vh; display:flex; align-items:end; border-top:1px solid rgb(207,207,207);">Plus Size</a>
+    </div>
+
+    <div style="padding:2vh 3vh 2vh 3vh;">
+        <a href="">Maternity</a>
+        <a href="" style="height:25px; margin-top:1.5vh; display:flex; align-items:end;">Sunglasses & Frames</a>
+        <a href="" style="height:25px; margin-top:1.5vh; display:flex; align-items:end;">Footwear</a>
+        <ul>
+            <li style="margin-top:1vh;"><a href="">Flats</a></li>
+            <li><a href="">Casual Shoes</a></li>
+            <li><a href="">Heels</a></li>
+            <li><a href="">Boots</a></li>
+            <li><a href="">Sports Shoes & Floaters</a></li>
+        </ul>
+        <a href="" style="height:35px; margin-top:2.5vh; display:flex; align-items:end; border-top:1px solid rgb(207,207,207);">Sports & Active Wear</a>
+        <ul>
+            <li style="margin-top:1vh;"><a href="">Clothing</a></li>
+            <li><a href="">Footwear</a></li>
+            <li><a href="">Sports Accessories</a></li>
+            <li><a href="">Sports Equipment</a></li>
+        </ul>
+    </div>
+
+    <div style="background-color:#FBFBFB; padding:2vh 3vh 2vh 3vh;">
+        <a href="">Lingerie & Sleepwear</a>
+        <ul>
+            <li style="margin-top:1vh;"><a href="">Bra</a></li>
+            <li><a href="">Briefs</a></li>
+            <li><a href="">Shapewear</a></li>
+            <li><a href="">Sleepwear & Loungewear</a></li>
+            <li><a href="">Swimwear</a></li>
+            <li><a href="">Camisoles & Thermals</a></li>
+        </ul>
+        <a href="" style="height:35px; margin-top:2.5vh; display:flex; align-items:end; border-top:1px solid rgb(207,207,207);">Beauty & Personal Care</a>
+        <ul>
+            <li style="margin-top:1vh;"><a href="">Makeup</a></li>
+            <li><a href="">Skincare</a></li>
+            <li><a href="">Premium Beauty</a></li>
+            <li><a href="">Lipsticks</a></li>
+            <li><a href="">Fragrances</a></li>
+        </ul>
+    </div>
+
+    <div style="padding:2vh 3vh 2vh 3vh;">
+        <a href="">Gadgets</a>
+        <ul>
+            <li style="margin-top:1vh;"><a href="">Smart Wearables</a></li>
+            <li><a href="">Fitness Gadgets</a></li>
+            <li><a href="">Headphones</a></li>
+            <li><a href="">Speakers</a></li>
+        </ul>
+        <a href="" style="height:35px; margin-top:2.5vh; display:flex; align-items:end; border-top:1px solid rgb(207,207,207);">Bags & Backpacks</a>
+        <ul>
+            <li style="margin-top:1vh;"><a href="">Jewellery</a></li>
+            <li><a href="">Fashion Jewellery</a></li>
+            <li><a href="">Fine Jewellery</a></li>
+            <li><a href="">Earrings</a></li>
+        </ul>
+        <a href="" style="height:35px; margin-top:2.5vh; display:flex; align-items:end; border-top:1px solid rgb(207,207,207);">Backpacks</a>
+        <a href="" style="height:15px; margin-top:2.5vh; display:flex; align-items:end;">Handbags, Bags & Wallets</a>
+        <a href="" style="height:15px; margin-top:2.5vh; display:flex; align-items:end;">Luggages & Trolleys</a>
+    </div>
+</div>
+
+            </span>
+            <span style="--clr: #F26A10; position:relative" class="kids">
+                <h2>KIDS</h2>
+                <div id="kids-section">
+                    <div style="padding: 2vh 3vh 2vh 6vh;">
+                        <a href="">Boys Clothing</a>
+                        <ul>
+                            <li style="margin-top: 1vh;">T-Shirts</li>
+                            <li>Shirts</li>
+                            <li>Shorts</li>
+                            <li>Jeans</li>
+                            <li>Trousers</li>
+                            <li>Clothing Sets</li>
+                            <li>Ethnic Wear</li>
+                            <li>Track Pants & Pyjamas</li>
+                            <li>Jacket, Sweater & Sweatshirts</li>
+                            <li>Party Wear</li>
+                            <li>Innerwear & Thermals</li>
+                            <li>Nightwear & Loungewear</li>
+                            <li>Value Packs</li>
+                        </ul>
+                    </div>
+                    <div style="background-color: #FBFBFB; padding: 2vh 3vh 2vh 3vh;">
+                        <a href="">Girls Clothing</a>
+                        <ul>
+                            <li style="margin-top: 1vh;">Dresses</li>
+                            <li>Tops</li>
+                            <li>Tshirts</li>
+                            <li>Clothing Sets</li>
+                            <li>Lehenga choli</li>
+                            <li>Kurta Sets</li>
+                            <li>Party wear</li>
+                            <li>Dungarees & Jumpsuits</li>
+                            <li>Skirts & shorts</li>
+                            <li>Tights & Leggings</li>
+                            <li>Jeans, Trousers & Capris</li>
+                            <li>Jacket, Sweater & Sweatshirts</li>
+                            <li>Innerwear & Thermals</li>
+                            <li>Nightwear & Loungewear</li>
+                            <li>Value Packs</li>
+                        </ul>
+                    </div>
+                    <div style="padding: 2vh 3vh 2vh 3vh;">
+                        <a href="">Footwear</a>
+                        <ul>
+                            <li style="margin-top: 1vh;">Casual Shoes</li>
+                            <li>Flipflops</li>
+                            <li>Sports Shoes</li>
+                            <li>Flats</li>
+                            <li>Sandals</li>
+                            <li>Heels</li>
+                            <li>School Shoes</li>
+                            <li>Socks</li>
+                        </ul>
+                        <a href="" style=" height:35px; margin-top:2.5vh; display:flex; align-items: end;  border-top: 1px solid rgb(207,207,207);">Toys & Games</a>
+                        <ul>
+                            <li style="margin-top: 1vh;">Learning & Development</li>
+                            <li>Activity Toys</li>
+                            <li>Soft Toys</li>
+                            <li>Action Figure / Play set</li>
+                        </ul>
+                    </div>
+                    <div style="background-color: #FBFBFB; padding: 2vh 3vh 2vh 3vh;">
+                        <a href="">Infants</a>
+                        <ul>
+                            <li style="margin-top: 1vh;">Bodysuits</li>
+                            <li>Rompers & Sleepsuits</li>
+                            <li>Clothing Sets</li>
+                            <li>Tshirts & Tops</li>
+                            <li>Dresses</li>
+                            <li>Bottom wear</li>
+                            <li>Winter Wear</li>
+                            <li>Innerwear & Sleepwear</li>
+                            <li>Infant Care</li>
+                        </ul>
+                        <a href="" style=" height:35px; margin-top:2.5vh; display:flex; align-items: end;  border-top: 1px solid rgb(207,207,207);">Home & Bath</a>
+                        <a href="" style=" height:15px; margin-top:2.5vh; display:flex; align-items: end;  ">Personal Care</a>
+                    </div>
+                    <div style="padding: 2vh 3vh 2vh 3vh;">
+                        <a href="">Kids Accessories</a>
+                        <ul>
+                            <li style="margin-top: 1vh;">Bags & Backpacks</li>
+                            <li>Watches</li>
+                            <li>Jewellery & Hair accessory</li>
+                            <li>Sunglasses</li>
+                            <li>Masks & Protective Gears</li>
+                            <li>Caps & Hats</li>
+                        </ul>
+                        <a href="" style=" height:35px; margin-top:2.5vh; display:flex; align-items: end;  border-top: 1px solid rgb(207,207,207);">Brands</a>
+                        <ul>
+                            <li style="margin-top: 1vh;">H&M</li>
+                            <li>Max Kids</li>
+                            <li>Pantaloons</li>
+                            <li>United Colors Of Benetton</li>
+                            <li>YK</li>
+                            <li>U.S. Polo Assn. Kids</li>
+                            <li>Mothercare</li>
+                            <li>HRX</li>
+                        </ul>
+                    </div>
+                </div>
+            </span>
+            <span style="--clr: #F2C210; position: relative;" class="home">
+                <h2>HOME</h2>
+                <div id="home-section">
+                    <div style="padding: 2vh 3vh 2vh 6vh;">
+                        <a href="">Bed Linen & Furnishing</a>
+                        <ul>
+                            <li style="margin-top: 1vh;">Bed Runners</li>
+                            <li>Mattress Protectors</li>
+                            <li>Bedsheets</li>
+                            <li>Bedding Sets</li>
+                            <li>Blankets, Quilts & Dohars</li>
+                            <li>Pillows & Pillow Covers</li>
+                            <li>Bed Covers</li>
+                            <li>Diwan Sets</li>
+                            <li>Chair Pads & Covers</li>
+                            <li>Sofa Covers</li>
+                        </ul>
+                        <a href="" style=" height:35px; margin-top:2.5vh; display:flex; align-items: end;  border-top: 1px solid rgb(207,207,207);">Flooring</a>
+                        <ul>
+                            <li style="margin-top: 1vh;">Floor Runners</li>
+                            <li>Carpets</li>
+                            <li>Floor Mats & Dhurries</li>
+                            <li>Door Mats</li>
+                        </ul>
+                    </div>
+                    <div style="background-color: #FBFBFB; padding: 2vh 3vh 2vh 3vh;">
+                        <a href="">Bath</a>
+                        <ul>
+                            <li style="margin-top: 1vh;">Bath Towels</li>
+                            <li>Hand & Face Towels</li>
+                            <li>Beach Towels</li>
+                            <li>Towels Set</li>
+                            <li>Bath Rugs</li>
+                            <li>Bath Robes</li>
+                            <li>Bathroom Accessories</li>
+                            <li>Shower Curtains</li>
+                        </ul>
+                        <a href="" style=" height:35px; margin-top:2.5vh; display:flex; align-items: end;  border-top: 1px solid rgb(207,207,207);">Lamps & Lighting</a>
+                        <ul>
+                            <li style="margin-top: 1vh;">Floor Lamps</li>
+                            <li>Ceiling Lamps</li>
+                            <li>Table Lamps</li>
+                            <li>Wall Lamps</li>
+                            <li>Outdoor Lamps</li>
+                            <li>String Lights</li>
+                        </ul>
+                    </div>
+                    <div style="padding: 2vh 3vh 2vh 3vh;">
+                        <a href="">Home Décor</a>
+                        <ul>
+                            <li style="margin-top: 1vh;">Plants & Planters</li>
+                            <li>Aromas & Candles</li>
+                            <li>Clocks</li>
+                            <li>Mirrors</li>
+                            <li>Wall Décor</li>
+                            <li>Festive Decor</li>
+                            <li>Pooja Essentials</li>
+                            <li>Wall Shelves</li>
+                            <li>Fountains</li>
+                            <li>Showpieces & Vases</li>
+                            <li>Ottoman</li>
+                        </ul>
+                        <a href="" style=" height:35px; margin-top:2.5vh; display:flex; align-items: end;  border-top: 1px solid rgb(207,207,207);">Cushions & Cushion Covers</a>
+                        <a href="" style=" height:25px; margin-top:1.5vh; display:flex; align-items: end;  ">Curtains</a>
+                        
+                    </div>
+                    <div style="background-color: #FBFBFB; padding: 2vh 3vh 2vh 3vh;">
+                        <a href="">Furniture</a>
+                        <a href="" style=" height:25px; margin-top:2.5vh; display:flex; align-items: end;  ">Home Gift Sets</a>
+                        <a href="" style=" height:25px; margin-top:2.5vh; display:flex; align-items: end;  ">Kitchen & Table</a>
+                        <ul>
+                            <li style="margin-top: 1vh;">Table Runners</li>
+                            <li>Dinnerware & Serveware</li>
+                            <li>Cups and Mugs</li>
+                            <li>Bakeware & Cookware</li>
+                            <li>Kitchen Storage & Tools</li>
+                            <li>Bar & Drinkware</li>
+                            <li>Table Covers & Furnishings</li>
+                        </ul>
+                    </div>
+                    <div style="padding: 2vh 3vh 2vh 3vh;">
+                        <a href="">Storage</a>
+                        <ul>
+                            <li style="margin-top: 1vh;">Bins</li>
+                            <li>Hangers</li>
+                            <li>Organisers</li>
+                            <li>Hooks & Holders</li>
+                            <li>Laundry Bags</li>
+                        </ul>
+                    </div>
+                </div>
+            </span>
+            <span style="--clr: #0DB7AF; position: relative;" class="beauty">
+                <h2>BEAUTY</h2>
+                <div id="beauty-section">
+                    <div style="padding: 2vh 3vh 2vh 6vh;">
+                        <a href="">Makeup</a>
+                        <ul>
+                            <li style="margin-top: 1vh;">Lipstick</li>
+                            <li>Lip Gloss</li>
+                            <li>Lip Liner</li>
+                            <li>Mascara</li>
+                            <li>Eyeliner</li>
+                            <li>Kajal</li>
+                            <li>Eyeshadow</li>
+                            <li>Foundation</li>
+                            <li>Primer</li>
+                            <li>Concealer</li>
+                            <li>Compact</li>
+                            <li>Nail Polish</li>
+                        </ul>
+                    </div>
+                    <div style="background-color: #FBFBFB; padding: 2vh 3vh 2vh 3vh;">
+                        <a href="">Skincare, Bath & Body</a>
+                        <ul>
+                            <li style="margin-top: 1vh;">Face Moisturiser</li>
+                            <li>Cleanser</li>
+                            <li>Masks & Peel</li>
+                            <li>Sunscreen</li>
+                            <li>Serum</li>
+                            <li>Face Wash</li>
+                            <li>Eye Cream</li>
+                            <li>Lip Balm</li>
+                            <li>Body Lotion</li>
+                            <li>Body Wash</li>
+                            <li>Body Scrub</li>
+                            <li>Hand Cream</li>
+                        </ul>
+                        <a href="" style=" height:35px; margin-top:2.5vh; display:flex; align-items: end;  border-top: 1px solid rgb(207,207,207);">Baby Care</a>
+                        <a href="" style=" height:15px; margin-top:2.5vh; display:flex; align-items: end;  ">Masks</a>
+                    </div>
+                    <div style="padding: 2vh 3vh 2vh 3vh;">
+                        <a href="">Haircare</a>
+                        <ul>
+                            <li style="margin-top: 1vh;">Shampoo</li>
+                            <li>Conditioner</li>
+                            <li>Hair Cream</li>
+                            <li>Hair Oil</li>
+                            <li>Hair Gel</li>
+                            <li>Hair Color</li>
+                            <li>Hair Serum</li>
+                            <li>Hair Accessory</li>
+                        </ul>
+                        <a href="" style=" height:35px; margin-top:2.5vh; display:flex; align-items: end;  border-top: 1px solid rgb(207,207,207);">Fragrances</a>
+                        <ul>
+                            <li style="margin-top: 1vh;">Perfume</li>
+                            <li>Deodorant</li>
+                            <li>Body Mist</li>
+                        </ul>
+                    </div>
+                    <div style="background-color: #FBFBFB; padding: 2vh 3vh 2vh 3vh;">
+                        <a href="">Appliances</a>
+                        <ul>
+                            <li style="margin-top: 1vh;">Hair Straightener</li>
+                            <li>Hair Dryer</li>
+                            <li>Epilator</li>
+                        </ul>
+                        <a href="" style=" height:35px; margin-top:2.5vh; display:flex; align-items: end;   border-top: 1px solid rgb(207,207,207); ">Men's Grooming</a>
+                            <ul>
+                                <li style="margin-top: 1vh;">Trimmers</li>
+                                <li>Beard Oil</li>
+                                <li>Hair Wax</li>
+                            </ul>
+                        <a href="" style="height:35px; margin-top:2.5vh; display:flex; align-items: end;   border-top: 1px solid rgb(207,207,207); ">Beauty Gift & Makeup Set</a>
+                        <ul>
+                            <li style="margin-top: 1vh;">Beauty Gift</li>
+                            <li>Makeup Kit</li>
+                        </ul>
+                        <a href="" style="height:35px; margin-top:2.5vh; display:flex; align-items: end;   border-top: 1px solid rgb(207,207,207); ">Premium Beauty</a>
+                        <a href="" style="height:15px; margin-top:2.5vh; display:flex; align-items: end;  ">Wellness & Hygiene</a>
+                    </div>
+                    <div style="padding: 2vh 3vh 2vh 3vh;">
+                        <a href="">Top Brands</a>
+                        <ul>
+                            <li style="margin-top: 1vh;">Lakme</li>
+                            <li>Maybelline</li>
+                            <li>LOreal</li>
+                            <li>Philips</li>
+                            <li>Bath & Body Works</li>
+                            <li>THE BODY SHOP</li>
+                            <li>Biotique</li>
+                            <li>Mamaearth</li>
+                            <li>MCaffeine</li>
+                            <li>Nivea</li>
+                            <li>Lotus Herbals</li>
+                            <li>LOreal Professionnel</li>
+                            <li>KAMA AYURVEDA</li>
+                            <li>M.A.C</li>
+                            <li>Forest Essentials</li>
+                        </ul>
+                    </div>
+                </div>
+            </span>
+            <span style="--clr: #0DB7AF; position: relative;" class="genz">
+                <h2>GENZ</h2>
+                <div id="genz-section">
+                    <div style="padding: 2vh 3vh 2vh 6vh;">
+                        <a href="">Women's Western Wear</a>
+                        <ul>
+                            <li style="margin-top: 1vh;">Dresses Under ₹599</li>
+                            <li>Tops Under ₹399</li>
+                            <li>Jeans Under ₹599</li>
+                            <li>Trousers Under ₹699</li>
+                            <li>T-shirts Under ₹299</li>
+                            <li>Shirts Under ₹499</li>
+                            <li>Skirts Under ₹499</li>
+                            <li>Shorts Under ₹699</li>
+                            <li>Co-ords Under ₹799</li>
+                            <li>Jumpsuits Under ₹899</li>
+                            <li>Track pants Under ₹699</li>
+                            <li>Jackets Under ₹899</li>
+                            <li>Sweatshirts Under ₹699</li>
+                            <li>Sweaters Under ₹899</li>
+                        </ul>
+                    </div>
+                    <div style="background-color: #FBFBFB; padding: 2vh 3vh 2vh 3vh;">
+                        <a href="">Women's Ethnic Wear</a>
+                        <ul>
+                            <li style="margin-top: 1vh;">Kurtas Under ₹399</li>
+                            <li>Kurtis Under ₹499</li>
+                            <li>Kurta sets Under ₹499</li>
+                            <li>Ethnic Dresses Under ₹999</li>
+                            <li>Palazzos Under ₹799</li>
+                        </ul>
+                        <a href="" style=" height:35px; margin-top:2.5vh; display:flex; align-items: end;  border-top: 1px solid rgb(207,207,207);">Lingerie & Loungewear</a>
+                            <ul>
+                                <li style="margin-top: 1vh;">Bras Under ₹399</li>
+                                <li>Night suits Under ₹799</li>
+                                <li>Nightdresses Under ₹999</li>
+                                <li>Lounge pants Under ₹999</li>
+                                <li>Briefs Under ₹599</li>
+                            </ul>
+                    </div>
+                    <div style="padding: 2vh 3vh 2vh 3vh;">
+                        <a href="">Men's Casual Wear</a>
+                        <ul>
+                            <li style="margin-top: 1vh;">T-shirts Under ₹299</li>
+                            <li>Shirts Under ₹499</li>
+                            <li>Jeans Under ₹599</li>
+                            <li>Trousers Under ₹699</li>
+                            <li>Shorts Under ₹599</li>
+                            <li>Track pants Under ₹699</li>
+                            <li>Jackets Under ₹899</li>
+                            <li>Sweatshirts Under ₹699</li>
+                            <li>Sweaters Under ₹999</li>
+                            <li>Co-ords Under ₹999</li>
+                        </ul>
+                        <a href="" style=" height:35px; margin-top:2.5vh; display:flex; align-items: end;  border-top: 1px solid rgb(207,207,207);">Men's Occassion Wear</a>
+                        <ul>
+                            <li style="margin-top: 1vh;">Kurtas Under ₹799</li>
+                            <li>Kurta Sets Under ₹999</li>
+                        </ul>
+                    </div>
+                    <div style="background-color: #FBFBFB; padding: 2vh 3vh 2vh 3vh;">
+                        <a href="">Women's Footwear</a>
+                        <ul>
+                            <li style="margin-top: 1vh;">Heels Under ₹599</li>
+                            <li>Flats Under ₹499</li>
+                            <li>Casual shoes Under ₹699</li>
+                            <li>Sports shoes Under ₹999</li>
+                            <li>Flip flops Under ₹799</li>
+                            <li>Boots Under ₹999</li>
+                            <li>Ballerinas Under ₹799</li>
+                        </ul>
+                        <a href="" style=" height:35px; margin-top:2.5vh; display:flex; align-items: end;   border-top: 1px solid rgb(207,207,207); ">Men's Footwear</a>
+                            <ul>
+                                <li style="margin-top: 1vh;">Casual shoes Under ₹799</li>
+                                <li>Sports shoes Under ₹999</li>
+                                <li>Formal shoes Under ₹999</li>
+                                <li>Sandals Under ₹799</li>
+                                <li>Flip flops Under ₹499</li>
+                                <li>Boots Under ₹999</li>
+                            </ul>
+                        </div>
+                    <div style="padding: 2vh 3vh 2vh 3vh;">
+                            <a href="">Beauty & Grooming</a>
+                            <ul>
+                                <li style="margin-top: 1vh;">Skincare Under ₹299</li>
+                                <li>Haircare Under ₹399</li>
+                                <li>Bath & Body Under ₹399</li>
+                                <li>MakeUp Under ₹299</li>
+                                <li>Fragrances Under ₹399</li>
+                                <li>Appliances Under ₹999</li>
+                            </ul>
+                            <a href="" style=" height:35px; margin-top:2.5vh; display:flex; align-items: end;   border-top: 1px solid rgb(207,207,207); ">Accessories</a>
+                                <ul>
+                                    <li style="margin-top: 1vh;">Jewellery Under ₹299</li>
+                                    <li>Handbags Under ₹499</li>
+                                    <li>Clutches Under ₹999</li>
+                                    <li>Backpacks Under ₹699</li>
+                                    <li>Wallets Under ₹499</li>
+                                    <li>Sunglasses Under ₹699</li>
+                                    <li>Belts Under ₹799</li>
+                                    <li>Caps Under ₹899</li>
+                                </ul>
+                    </div>
+                </div>
+            </span>
+            <span style="--clr: #FF3F6C; position: relative;" class="studio">
+                <h2>STUDIO <SUp>NEW</SUp></h2>
+                <div id="studio-section">
+                    <div><span></span> <h2 style="font-size: 22px; font-weight: 500;">Studio</h2></div>
+                    <p style="color: rgb(164, 164, 164);">Your daily inspiration for everything fashion</p>
+                    <div id="img"></div>
+                    <button>Explore Studio   ></button>
+                </div>
+            </span>
+        </div>
+        <div id="input">
+            <input type="search" id="search" placeholder="Search for products, Brand and more">
+            <span ></span>
+        </div>
+        <div id="acc">
+            <div style="height: 11vh; position: relative;" class="profile">
+                <span>
+                    <i class="fa-regular fa-user" style="color: #64676d;"></i>
+                </span>
+                <h3>Profile</h3>
+                <div id="profile-section">
+                    <h1>Welcome</h1>
+                    <h2>To access account and manage orders</h2>
+                    <button>Login/Signup</button>
+                    <ul>
+                        <li style=" height:35px; margin-top:2.5vh; display:flex; align-items: end;  border-top: 1px solid rgb(207, 207, 207);">Orders</li>
+                        <li>Wishlist</li>
+                        <li>Gift Card</li>
+                        <li>Contact Us</li>
+                        <li>Myntra Insider</li>
+                    </ul>
+                    <ul>
+                        <li style=" height:35px; margin-top:2.5vh; display:flex; align-items: end;  border-top: 1px solid rgb(207, 207, 207);">Myntra Credit</li>
+                        <li>Coupons</li>
+                        <li>Saved Cards</li>
+                        <li>Saved VPA</li>
+                        <li>Saved Address</li>
+                    </ul>
+                </div>
+            </div> 
+            <div style="height: 11vh;"><span><i class="fa-regular fa-heart" style="color:51555c ;" ></i></span><h3>Wishlist</h3></div> 
+            <div style="height: 11vh;"><span><i class="fa-regular fa-bag-shopping" style="color: #51555c;"></i></span><h3>Bag</h3></div> 
+        </div>
+    </nav>
+    {% block content %}
+
+    {% endblock %}
+    
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', Arial, sans-serif;
+      background: #fafbfc;
+      color: #282c3f;
+    }
+
+    /* ================= Footer Container ================= */
+        .footer-main {
+            background: #fafbfc;
+            border-top: 1px solid #eaeaec;
+            width: 100%;
+            max-width: none;
+            margin: 0 auto;
+            box-sizing: border-box;
+            padding-top: 40px;
+            padding-left: 2vh;
+            padding-right: 2vh;
+        }
+
+    /* ================= Row 1 ================= */
+  .footer-row1 {
+  display: flex;
+  /* justify-content: space-between; */
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  padding-bottom: 40px;
+  border-bottom: 1px solid #eaeaec;
+  gap: 40px; /* tighter alignment spacing */
+}
+
+
+    .footer-col {
+      font-size: 14px;
+      line-height: 22px;
+    }
+
+    .footer-col h4 {
+      font-size: 12px;
+      font-weight: 700;
+      color: #282c3f;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 6px;
+    }
+
+    .footer-col a {
+      color: #696b79;
+      text-decoration: none;
+      font-size: 15px;
+    }
+
+    .footer-col a:hover {
+      color: #ff3f6c;
+    }
+
+    .footer-subtitle {
+      font-weight: 700;
+      font-size: 12px;
+      margin-top: 20px;
+      margin-bottom: 10px;
+      color: #282c3f;
+      text-transform: uppercase;
+    }
+
+    /* ================= Right Column ================= */
+    .footer-app-social {
+      width: 33%;
+    }
+
+    .footer-app-social h4 {
+      font-size: 12px;
+      font-weight: 700;
+      color: #282c3f;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .footer-apps {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .footer-apps img {
+      height: 42px;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .footer-social img {
+      width: 22px;
+      height: 22px;
+    }
+
+    /* ================= Promos ================= */
+    .footer-promos {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      color: #282c3f;
+      font-size: 14px;
+    }
+
+    .footer-promos span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      line-height: 20px;
+    }
+
+    .footer-promos img {
+      width: 48px;
+      height: 40px;
+    }
+
+    .footer-promos strong {
+      font-weight: 700;
+    }
+
+    /* ================= Popular Searches ================= */
+    .footer-search-row {
+      padding: 16px 0;
+      border-bottom: 1px solid #eaeaec;
+    }
+
+    .footer-popular-search {
+      font-size: 13px;
+      color: #696b79;
+      line-height: 1.9;
+    }
+
+    .footer-popular-search strong {
+      color: #282c3f;
+      font-size: 12px;
+    }
+
+    /* ================= Footer Bottom ================= */
+    .footer-contact-row {
+      padding: 14px 0 30px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #696b79;
+      font-size: 12px;
+    }
+
+    .footer-contact-row a {
+      color: #526cd0;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .footer-contact-row a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-rights {
+      color: #94969f;
+      font-size: 12px;
+    }
+
+    /* ================= Floating Badge ================= */
+    .footer-badge {
+      position: fixed;
+      right: 0;
+      top: 58%;
+      transform: translateY(-50%);
+      background: #535766;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 14px 6px;
+      border-radius: 8px 0 0 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      writing-mode: vertical-lr;
+      letter-spacing: 0.05em;
+      z-index: 1001;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="footer-main">
+    <div class="footer-row1">
+      <!-- Column 1 -->
+      <div class="footer-col">
+        <h4>ONLINE SHOPPING</h4>
+        <ul>
+          <li><a href="#">Men</a></li>
+          <li><a href="#">Women</a></li>
+          <li><a href="#">Kids</a></li>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Beauty</a></li>
+          <li><a href="#">Genz</a></li>
+          <li><a href="#">Gift Cards</a></li>
+          <li><a href="#">Myntra Insider</a></li>
+        </ul>
+
+        <div class="footer-subtitle">USEFUL LINKS</div>
+        <ul>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Site Map</a></li>
+          <li><a href="#">Corporate Information</a></li>
+          <li><a href="#">Whitehat</a></li>
+          <li><a href="#">Cleartrip</a></li>
+          <li><a href="#">Myntra Global</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 2 -->
+      <div class="footer-col">
+        <h4>CUSTOMER POLICIES</h4>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">T&C</a></li>
+          <li><a href="#">Terms Of Use</a></li>
+          <li><a href="#">Track Orders</a></li>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Cancellation</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Grievance Redressal</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3 (App + Social + Promos) -->
+      <div class="footer-app-social">
+        <h4>EXPERIENCE MYNTRA APP ON MOBILE</h4>
+        <div class="footer-apps">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Play Store" />
+          <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="App Store" />
+        </div>
+
+        <h4>KEEP IN TOUCH</h4>
+        <div class="footer-social">
+          <a href="#"><img src="https://constant.myntassets.com/web/assets/img/d2bec182-bef5-4fab-ade0-034d21ec82e31574604275433-fb.png" alt="Facebook"></a>
+          <a href="#"><img src="https://constant.myntassets.com/web/assets/img/f10bc513-c5a4-490c-9a9c-eb7a3cc8252b1574604275383-twitter.png" alt="Twitter"></a>
+          <a href="#"><img src="https://constant.myntassets.com/web/assets/img/b4fcca19-5fc1-4199-93ca-4cae3210ef7f1574604275408-insta.png" alt="Instagram"></a>
+          <a href="#"><img src="https://constant.myntassets.com/web/assets/img/a7e3c86e-566a-44a6-a733-179389dd87111574604275355-yt.png" style="width: 28px; height: 20px;"></a>
+        </div>
+      </div>
+      <div class="footer-promos footer-col" >
+          <span>
+            <img src="https://constant.myntassets.com/web/assets/img/6c3306ca-1efa-4a27-8769-3b69d16948741574602902452-original.png" alt="Original">
+            <strong>100% ORIGINAL</strong> guarantee for all products at myntra.com
+          </span>
+          <span>
+            <img src="https://assets.myntassets.com/assets/images/retaillabs/2023/5/22/becb1b16-86cc-4e78-bdc7-7801c17947831684737106127-Return-Window-image.png" alt="Return">
+            <strong>Return within 14 days</strong> of receiving your order
+          </span>
+        </div>
+    </div>
+
+    <!-- Popular Searches -->
+    <div class="footer-search-row">
+      <div class="footer-popular-search">
+        <strong>POPULAR SEARCHES</strong> | Nike | Puma | Bras | Blazer | Shoes | Watches | Shirts | Flip Flops | Kurtas | Lingerie | Jackets | Saree | Casual Shoes | Jeans | Online Shopping | Mac | Bluetooth Headphones | Lakme | Estee Lauder | Bobbi Brown | H&M | Tshirt | Photo Frame | Tanishq | Nike Shoes | Smart Watches | Kajal | W | Blouse Designs | Earrings | Push Up Bra | Jockey Bra | Black Lingerie | Adidas | Strapless Bra | Designer Baby Frocks | Lakme Foundation | Woodland Sandals | Aviator | Mobile Accessories | Aprons | H&M Shirts | H&M Jeans | Phulkari | Vases | Bath Robe | Corner Shelf | Jumpsuits | Shrugs | Sweatshirts
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-contact-row">
+      <div>In case of any concern, <a href="#">Contact Us</a></div>
+      <div class="footer-rights">© 2025 www.myntra.com. All rights reserved. &nbsp;&nbsp;A Flipkart company</div>
+    </div>
+  </div>
+  <div class="footer-badge">UPTO ₹300 OFF</div>
+</body>
+</html>
+
+</body>
+</html>
